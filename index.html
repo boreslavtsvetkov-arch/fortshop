@@ -189,20 +189,34 @@
       wholesaleCart: {}
     };
 
-    let state = loadState();
-    let selectedProductId = null;
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneDefault(),
+          ...parsed,
+          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : cloneDefault().products,
+          retailCart: parsed.retailCart && typeof parsed.retailCart === "object" ? parsed.retailCart : {},
+          wholesaleCart: parsed.wholesaleCart && typeof parsed.wholesaleCart === "object" ? parsed.wholesaleCart : {}
+        };
       } catch {
-        return structuredClone(defaultState);
+        return cloneDefault();
       }
     }
 
+    let state = loadState();
+    let selectedProductId = null;
+
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
       renderAll();
     }
 
@@ -270,12 +284,14 @@
       const cart = type === "retail" ? state.retailCart : state.wholesaleCart;
       const entries = Object.entries(cart);
       let total = 0;
+      const lines = [];
       const rows = entries.map(([id, qty]) => {
         const p = state.products.find(x => x.id === Number(id));
         if (!p) return "";
         const price = type === "retail" ? p.retail : p.wholesale;
         const sum = price * qty;
         total += sum;
+        lines.push(`- ${p.name} x${qty} (${sum} ₽)`);
         return `
           <div class="item-row">
             <div>
@@ -291,29 +307,22 @@
       }).join("");
 
       let progressHtml = "";
-      let canSend = entries.length > 0;
+      let canSend = lines.length > 0;
       if (minSum > 0) {
         const pct = Math.min(100, Math.round((total / minSum) * 100));
         const left = Math.max(0, minSum - total);
-        canSend = entries.length > 0 && total >= minSum;
+        canSend = lines.length > 0 && total >= minSum;
         progressHtml = `
           <div class="note">${left > 0 ? `До оптового порога осталось ${left} ₽` : "Порог опта 5 000 ₽ выполнен"}</div>
           <div class="bar"><div style="width:${pct}%"></div></div>
         `;
       }
 
-      const orderText = `Заказ Fort Shop (${title}):
-` + entries.map(([id, qty]) => {
-        const p = state.products.find(x => x.id === Number(id));
-        const price = type === "retail" ? p.retail : p.wholesale;
-        return `- ${p.name} x${qty} (${price * qty} ₽)`;
-      }).join("
-") + `
-Итого: ${total} ₽`;
+      const orderText = `Заказ Fort Shop (${title}):\n${lines.join("\n")}\nИтого: ${total} ₽`;
 
       const actionBtn = canSend
         ? `<a href="${buildTelegramUrl(orderText)}" target="_blank" rel="noopener"><button class="primary">Написать менеджеру</button></a>`
-        : `<button disabled style="opacity:0.5;cursor:not-allowed;">${entries.length ? "Нужно от 5 000 ₽" : "Корзина пуста"}</button>`;
+        : `<button disabled style="opacity:0.5;cursor:not-allowed;">${lines.length ? "Нужно от 5 000 ₽" : "Корзина пуста"}</button>`;
 
       document.getElementById(targetId).innerHTML = `
         <div class="title">${title}</div>
