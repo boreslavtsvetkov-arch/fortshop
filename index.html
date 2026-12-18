@@ -44,7 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Дымный металлический фон и карточки в стиле референса */
     .smoky-bg {
       background:
         radial-gradient(ellipse 95% 42% at 50% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(120, 126, 136, 0.05) 45%, rgba(5, 5, 5, 0) 78%),
@@ -144,15 +143,11 @@
 
     <!-- TAB 1: HOME / CATALOG -->
     <main id="tab-home" class="px-4 pt-3.5 space-y-5">
-      <!-- Smokey Metallic Hero Banner -->
       <section class="relative rounded-3xl overflow-hidden banner-smoke border border-white/[0.14] shadow-2xl">
-        <div id="heroSlides" class="relative min-h-[212px] p-5 flex flex-col justify-between">
-          <!-- Рендерится через JS -->
-        </div>
+        <div id="heroSlides" class="relative min-h-[212px] p-5 flex flex-col justify-between"></div>
         <div id="heroDots" class="pb-3.5 flex items-center justify-center gap-1.5 relative z-10"></div>
       </section>
 
-      <!-- Categories Section -->
       <section class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-[19px] font-bold tracking-tight text-white">Категории</h2>
@@ -168,7 +163,6 @@
         <div id="categoryGrid" class="grid grid-cols-4 gap-2.5"></div>
       </section>
 
-      <!-- Search + Sort & Products -->
       <section id="catalogSection" class="space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-[19px] font-bold tracking-tight text-white">Товары</h2>
@@ -255,85 +249,27 @@
 
         <form id="retailCheckoutForm" onsubmit="submitOrderForMode(event, 'retail')" class="hidden pt-2 border-t border-white/[0.08] space-y-3">
           <div class="grid grid-cols-1 gap-2">
-            <input
-              id="retailName"
-              type="text"
-              required
-              placeholder="Имя или ник"
-              class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-            />
-            <input
-              id="retailContact"
-              type="text"
-              required
-              placeholder="Телефон или @username в Telegram"
-              class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-            />
+            <input id="retailName" type="text" required placeholder="Имя или ник" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
+            <input id="retailContact" type="text" required placeholder="Телефон или @username в Telegram" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              id="retailDeliveryPickup"
-              onclick="setModeDelivery('retail', 'pickup')"
-              class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-white text-black border-white"
-            >
-              Самовывоз
-            </button>
-            <button
-              type="button"
-              id="retailDeliveryCourier"
-              onclick="setModeDelivery('retail', 'courier')"
-              class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-[#090A0D] text-[#B8BCC4] border-white/[0.14]"
-            >
-              Доставка
-            </button>
+            <button type="button" id="retailDeliveryPickup" onclick="setModeDelivery('retail', 'pickup')" class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-white text-black border-white">Самовывоз</button>
+            <button type="button" id="retailDeliveryCourier" onclick="setModeDelivery('retail', 'courier')" class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-[#090A0D] text-[#B8BCC4] border-white/[0.14]">Доставка</button>
           </div>
 
-          <input
-            id="retailAddress"
-            type="text"
-            placeholder="Адрес доставки"
-            class="hidden w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-          />
-
-          <input
-            id="retailComment"
-            type="text"
-            oninput="renderCart()"
-            placeholder="Промокод FORT10 или комментарий"
-            class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-          />
+          <input id="retailAddress" type="text" placeholder="Адрес доставки" class="hidden w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
+          <input id="retailComment" type="text" oninput="renderCart()" placeholder="Промокод FORT10 или комментарий" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
 
           <div class="space-y-1 text-xs">
-            <div class="flex justify-between text-[#9CA0A8]">
-              <span>Товары</span>
-              <span id="retailSubtotalText">0 ₽</span>
-            </div>
-            <div id="retailPromoRow" class="hidden flex justify-between text-emerald-400">
-              <span>Скидка FORT10 (-10%)</span>
-              <span id="retailDiscountText">-0 ₽</span>
-            </div>
-            <div class="flex justify-between text-sm font-extrabold text-white pt-1">
-              <span>Итого</span>
-              <span id="retailTotalText">0 ₽</span>
-            </div>
+            <div class="flex justify-between text-[#9CA0A8]"><span>Товары</span><span id="retailSubtotalText">0 ₽</span></div>
+            <div id="retailPromoRow" class="hidden flex justify-between text-emerald-400"><span>Скидка FORT10 (-10%)</span><span id="retailDiscountText">-0 ₽</span></div>
+            <div class="flex justify-between text-sm font-extrabold text-white pt-1"><span>Итого</span><span id="retailTotalText">0 ₽</span></div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onclick="contactManagerForMode('retail')"
-              class="py-3 rounded-2xl bg-[#1C1F26] border border-white/[0.2] text-xs font-bold text-white hover:border-white/40 transition"
-            >
-              Написать менеджеру
-            </button>
-            <button
-              type="submit"
-              class="py-3 rounded-2xl metallic-btn text-xs font-extrabold hover:opacity-95 transition"
-            >
-              Оформить заказ
-            </button>
+            <button type="button" onclick="contactManagerForMode('retail')" class="py-3 rounded-2xl bg-[#1C1F26] border border-white/[0.2] text-xs font-bold text-white hover:border-white/40 transition">Написать менеджеру</button>
+            <button type="submit" class="py-3 rounded-2xl metallic-btn text-xs font-extrabold hover:opacity-95 transition">Оформить заказ</button>
           </div>
         </form>
       </div>
@@ -350,17 +286,9 @@
               Минимальная сумма: <strong id="wholesaleMinLabel" class="text-white">5 000 ₽</strong>
             </p>
           </div>
-          <button
-            id="clearWholesaleCartBtn"
-            type="button"
-            onclick="clearCartByMode('wholesale')"
-            class="hidden text-xs font-medium text-[#9CA0A8] hover:text-red-400 transition"
-          >
-            Очистить
-          </button>
+          <button id="clearWholesaleCartBtn" type="button" onclick="clearCartByMode('wholesale')" class="hidden text-xs font-medium text-[#9CA0A8] hover:text-red-400 transition">Очистить</button>
         </div>
 
-        <!-- Wholesale Progress Bar -->
         <div class="rounded-2xl bg-[#090A0D] border border-white/[0.1] p-3 space-y-1.5">
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-[#D4D8DF]">Прогресс до опта</span>
@@ -381,54 +309,17 @@
 
         <form id="wholesaleCheckoutForm" onsubmit="submitOrderForMode(event, 'wholesale')" class="hidden pt-2 border-t border-white/[0.08] space-y-3">
           <div class="grid grid-cols-1 gap-2">
-            <input
-              id="wholesaleName"
-              type="text"
-              required
-              placeholder="Имя или название точки"
-              class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-            />
-            <input
-              id="wholesaleContact"
-              type="text"
-              required
-              placeholder="Телефон или @username в Telegram"
-              class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-            />
+            <input id="wholesaleName" type="text" required placeholder="Имя или название точки" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
+            <input id="wholesaleContact" type="text" required placeholder="Телефон или @username в Telegram" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              id="wholesaleDeliveryPickup"
-              onclick="setModeDelivery('wholesale', 'pickup')"
-              class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-white text-black border-white"
-            >
-              Самовывоз
-            </button>
-            <button
-              type="button"
-              id="wholesaleDeliveryCourier"
-              onclick="setModeDelivery('wholesale', 'courier')"
-              class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-[#090A0D] text-[#B8BCC4] border-white/[0.14]"
-            >
-              Доставка
-            </button>
+            <button type="button" id="wholesaleDeliveryPickup" onclick="setModeDelivery('wholesale', 'pickup')" class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-white text-black border-white">Самовывоз</button>
+            <button type="button" id="wholesaleDeliveryCourier" onclick="setModeDelivery('wholesale', 'courier')" class="py-2 px-3 rounded-xl text-xs font-bold border transition bg-[#090A0D] text-[#B8BCC4] border-white/[0.14]">Доставка</button>
           </div>
 
-          <input
-            id="wholesaleAddress"
-            type="text"
-            placeholder="Адрес доставки / ТК"
-            class="hidden w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-          />
-
-          <input
-            id="wholesaleComment"
-            type="text"
-            placeholder="Комментарий к оптовому заказу"
-            class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40"
-          />
+          <input id="wholesaleAddress" type="text" placeholder="Адрес доставки / ТК" class="hidden w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
+          <input id="wholesaleComment" type="text" placeholder="Комментарий к оптовому заказу" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/40" />
 
           <div class="flex justify-between text-sm font-extrabold text-white pt-1">
             <span>Итого (Опт)</span>
@@ -436,20 +327,8 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onclick="contactManagerForMode('wholesale')"
-              class="py-3 rounded-2xl bg-[#1C1F26] border border-white/[0.2] text-xs font-bold text-white hover:border-white/40 transition"
-            >
-              Написать менеджеру
-            </button>
-            <button
-              id="wholesaleSubmitBtn"
-              type="submit"
-              class="py-3 rounded-2xl metallic-btn text-xs font-extrabold hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              Оформить опт
-            </button>
+            <button type="button" onclick="contactManagerForMode('wholesale')" class="py-3 rounded-2xl bg-[#1C1F26] border border-white/[0.2] text-xs font-bold text-white hover:border-white/40 transition">Написать менеджеру</button>
+            <button id="wholesaleSubmitBtn" type="submit" class="py-3 rounded-2xl metallic-btn text-xs font-extrabold hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed">Оформить опт</button>
           </div>
         </form>
       </div>
@@ -458,9 +337,7 @@
     <!-- TAB 3: PROFILE -->
     <section id="tab-profile" class="hidden px-4 pt-4 space-y-4">
       <div class="rounded-3xl card-surface p-4 flex items-center gap-3.5">
-        <div id="profileAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white to-[#7B808A] text-black font-black text-xl flex items-center justify-center shrink-0">
-          FS
-        </div>
+        <div id="profileAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white to-[#7B808A] text-black font-black text-xl flex items-center justify-center shrink-0">FS</div>
         <div class="min-w-0 flex-1">
           <h2 id="profileName" class="text-base font-extrabold text-white truncate">Покупатель Fort Shop</h2>
           <p id="profileUsername" class="text-xs text-[#9CA0A8] truncate">@guest_telegram</p>
@@ -469,27 +346,14 @@
       </div>
 
       <div class="grid grid-cols-3 gap-2">
-        <div class="rounded-2xl card-surface p-3 text-center">
-          <p id="statOrdersCount" class="text-lg font-extrabold text-white">0</p>
-          <p class="text-[10px] text-[#9CA0A8]">Заказов</p>
-        </div>
-        <div class="rounded-2xl card-surface p-3 text-center">
-          <p id="statFavoritesCount" class="text-lg font-extrabold text-white">0</p>
-          <p class="text-[10px] text-[#9CA0A8]">Избранное</p>
-        </div>
-        <div class="rounded-2xl card-surface p-3 text-center">
-          <p id="statSpentTotal" class="text-sm font-extrabold text-white leading-7">0 ₽</p>
-          <p class="text-[10px] text-[#9CA0A8]">Сумма</p>
-        </div>
+        <div class="rounded-2xl card-surface p-3 text-center"><p id="statOrdersCount" class="text-lg font-extrabold text-white">0</p><p class="text-[10px] text-[#9CA0A8]">Заказов</p></div>
+        <div class="rounded-2xl card-surface p-3 text-center"><p id="statFavoritesCount" class="text-lg font-extrabold text-white">0</p><p class="text-[10px] text-[#9CA0A8]">Избранное</p></div>
+        <div class="rounded-2xl card-surface p-3 text-center"><p id="statSpentTotal" class="text-sm font-extrabold text-white leading-7">0 ₽</p><p class="text-[10px] text-[#9CA0A8]">Сумма</p></div>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#111215] border border-white/[0.1]">
-        <button type="button" id="subtabOrdersBtn" onclick="switchProfileSubtab('orders')" class="py-2 rounded-xl text-xs font-bold bg-white text-black">
-          История заказов
-        </button>
-        <button type="button" id="subtabFavoritesBtn" onclick="switchProfileSubtab('favorites')" class="py-2 rounded-xl text-xs font-bold text-[#9CA0A8]">
-          Избранное
-        </button>
+        <button type="button" id="subtabOrdersBtn" onclick="switchProfileSubtab('orders')" class="py-2 rounded-xl text-xs font-bold bg-white text-black">История заказов</button>
+        <button type="button" id="subtabFavoritesBtn" onclick="switchProfileSubtab('favorites')" class="py-2 rounded-xl text-xs font-bold text-[#9CA0A8]">Избранное</button>
       </div>
 
       <div id="profileOrdersList" class="space-y-2.5"></div>
@@ -499,32 +363,18 @@
     <!-- TAB 4: SETTINGS -->
     <section id="tab-settings" class="hidden px-4 pt-4 space-y-3.5">
       <h2 class="text-[20px] font-extrabold tracking-tight text-white">Настройки</h2>
-
       <div class="rounded-3xl card-surface p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm font-bold text-white">Виброотклик (Haptic)</p>
-            <p class="text-[11px] text-[#9CA0A8]">Тактильные сигналы в Telegram</p>
-          </div>
+          <div><p class="text-sm font-bold text-white">Виброотклик (Haptic)</p><p class="text-[11px] text-[#9CA0A8]">Тактильные сигналы в Telegram</p></div>
           <input id="settingHaptic" type="checkbox" checked onchange="saveUserPrefs()" class="w-5 h-5 accent-white" />
         </div>
         <div class="border-t border-white/[0.08] pt-3 flex items-center justify-between">
-          <div>
-            <p class="text-sm font-bold text-white">Менеджер Fort Shop</p>
-            <p id="settingsManagerHandle" class="text-[11px] text-[#9CA0A8]">@fortshop_manager</p>
-          </div>
-          <button type="button" onclick="openManagerModal('Здравствуйте! Подскажите по ассортименту Fort Shop.')" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white">
-            Написать
-          </button>
+          <div><p class="text-sm font-bold text-white">Менеджер Fort Shop</p><p id="settingsManagerHandle" class="text-[11px] text-[#9CA0A8]">@fortshop_manager</p></div>
+          <button type="button" onclick="openManagerModal('Здравствуйте! Подскажите по ассортименту Fort Shop.')" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white">Написать</button>
         </div>
         <div class="border-t border-white/[0.08] pt-3 flex items-center justify-between">
-          <div>
-            <p class="text-sm font-bold text-white">Минимум опта</p>
-            <p id="settingsWholesaleMin" class="text-[11px] text-[#9CA0A8]">5 000 ₽</p>
-          </div>
-          <button type="button" onclick="openAdminAuth()" class="px-3 py-1.5 rounded-xl bg-white text-black text-xs font-extrabold">
-            Админ-панель
-          </button>
+          <div><p class="text-sm font-bold text-white">Минимум опта</p><p id="settingsWholesaleMin" class="text-[11px] text-[#9CA0A8]">5 000 ₽</p></div>
+          <button type="button" onclick="openAdminAuth()" class="px-3 py-1.5 rounded-xl bg-white text-black text-xs font-extrabold">Админ-панель</button>
         </div>
       </div>
     </section>
@@ -532,33 +382,20 @@
     <!-- Bottom Navigation -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[448px] z-40 glass-nav px-2 py-2 grid grid-cols-4 gap-1">
       <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-white transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="text-[10.5px] font-bold mt-1">Главная</span>
       </button>
-
       <button type="button" data-nav="cart" onclick="switchTab('cart')" class="nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#8A8F98] transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span id="navCartBadge" class="hidden absolute top-1 right-4 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-[10px] font-black flex items-center justify-center">0</span>
         <span class="text-[10.5px] font-semibold mt-1">Корзина</span>
       </button>
-
       <button type="button" data-nav="profile" onclick="switchTab('profile')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#8A8F98] transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="text-[10.5px] font-semibold mt-1">Профиль</span>
       </button>
-
       <button type="button" data-nav="settings" onclick="switchTab('settings')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#8A8F98] transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
         <span class="text-[10.5px] font-semibold mt-1">Настройки</span>
       </button>
     </nav>
@@ -575,14 +412,12 @@
         </div>
         <button type="button" onclick="closeChooseCartModal()" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm font-bold flex items-center justify-center">✕</button>
       </div>
-
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" id="chooseRetailBtn" class="rounded-2xl p-3.5 text-left bg-[#17191F] border border-white/[0.16] hover:border-white/45 transition">
           <span class="block text-[10px] font-bold uppercase text-[#9CA0A8]">Корзина 1 · Розница</span>
           <span id="chooseRetailPrice" class="block text-base font-extrabold text-white mt-1">0 ₽</span>
           <span class="block text-[11px] text-[#B8BCC4] mt-1">Без минималки</span>
         </button>
-
         <button type="button" id="chooseWholesaleBtn" class="rounded-2xl p-3.5 text-left bg-[#17191F] border border-white/[0.26] hover:border-white transition">
           <span class="block text-[10px] font-extrabold uppercase text-white">Корзина 2 · Опт</span>
           <span id="chooseWholesalePrice" class="block text-base font-extrabold text-white mt-1">0 ₽</span>
@@ -610,18 +445,10 @@
         </div>
         <p id="modalProductDesc" class="text-xs text-[#B8BCC4] leading-relaxed"></p>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <div class="rounded-2xl bg-[#090A0D] border border-white/[0.1] p-3">
-            <span class="text-[10px] text-[#9CA0A8] uppercase font-bold">Розница</span>
-            <p id="modalRetailPrice" class="text-base font-extrabold text-white mt-0.5"></p>
-          </div>
-          <div class="rounded-2xl bg-[#090A0D] border border-white/[0.18] p-3">
-            <span class="text-[10px] text-white uppercase font-extrabold">Опт</span>
-            <p id="modalWholesalePrice" class="text-base font-extrabold text-white mt-0.5"></p>
-          </div>
+          <div class="rounded-2xl bg-[#090A0D] border border-white/[0.1] p-3"><span class="text-[10px] text-[#9CA0A8] uppercase font-bold">Розница</span><p id="modalRetailPrice" class="text-base font-extrabold text-white mt-0.5"></p></div>
+          <div class="rounded-2xl bg-[#090A0D] border border-white/[0.18] p-3"><span class="text-[10px] text-white uppercase font-extrabold">Опт</span><p id="modalWholesalePrice" class="text-base font-extrabold text-white mt-0.5"></p></div>
         </div>
-        <button type="button" id="modalAddBtn" class="w-full py-3.5 rounded-2xl metallic-btn text-sm font-extrabold">
-          В корзину
-        </button>
+        <button type="button" id="modalAddBtn" class="w-full py-3.5 rounded-2xl metallic-btn text-sm font-extrabold">В корзину</button>
       </div>
     </div>
   </div>
@@ -634,12 +461,8 @@
         <p id="addedSheetSubtitle" class="text-[11px] text-[#9CA0A8]">Напишите менеджеру или откройте корзины</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="hideAddedSheet(); switchTab('cart');" class="px-2.5 py-2 rounded-xl bg-white/10 text-white text-[11px] font-bold">
-          Корзины
-        </button>
-        <button type="button" id="addedSheetManagerBtn" class="px-3 py-2 rounded-xl bg-white text-black text-[11px] font-extrabold">
-          Написать менеджеру
-        </button>
+        <button type="button" onclick="hideAddedSheet(); switchTab('cart');" class="px-2.5 py-2 rounded-xl bg-white/10 text-white text-[11px] font-bold">Корзины</button>
+        <button type="button" id="addedSheetManagerBtn" class="px-3 py-2 rounded-xl bg-white text-black text-[11px] font-extrabold">Написать менеджеру</button>
       </div>
     </div>
   </div>
@@ -655,12 +478,8 @@
       <p class="text-xs text-[#9CA0A8]">Текст заказа готов — скопируйте или перейдите в Telegram к менеджеру <span id="managerHandleLabel" class="text-white font-bold">@fortshop_manager</span>.</p>
       <textarea id="managerOrderText" rows="7" readonly class="w-full bg-[#090A0D] border border-white/[0.14] rounded-2xl p-3 text-xs text-[#E5E7EB] font-mono focus:outline-none"></textarea>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="copyManagerText()" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-bold text-white">
-          Скопировать текст
-        </button>
-        <a id="managerTelegramLink" href="https://t.me/fortshop_manager" target="_blank" rel="noopener noreferrer" class="py-3 rounded-2xl metallic-btn text-xs font-extrabold text-center flex items-center justify-center">
-          Открыть Telegram
-        </a>
+        <button type="button" onclick="copyManagerText()" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-bold text-white">Скопировать текст</button>
+        <a id="managerTelegramLink" href="https://t.me/fortshop_manager" target="_blank" rel="noopener noreferrer" class="py-3 rounded-2xl metallic-btn text-xs font-extrabold text-center flex items-center justify-center">Открыть Telegram</a>
       </div>
     </div>
   </div>
@@ -672,16 +491,8 @@
       <h3 class="text-base font-extrabold text-white text-center">Вход в админ-панель</h3>
       <form onsubmit="submitAdminAuth(event)" class="space-y-3">
         <div class="relative">
-          <input
-            id="adminPasswordInput"
-            type="password"
-            autocomplete="current-password"
-            placeholder="Пароль администратора"
-            class="w-full bg-[#090A0D] border border-white/[0.16] rounded-2xl pl-4 pr-11 py-3 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/45"
-          />
-          <button type="button" onclick="toggleAdminPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#9CA0A8] hover:text-white">
-            <span id="togglePassLabel">Показать</span>
-          </button>
+          <input id="adminPasswordInput" type="password" autocomplete="current-password" placeholder="Пароль администратора" class="w-full bg-[#090A0D] border border-white/[0.16] rounded-2xl pl-4 pr-11 py-3 text-sm text-white placeholder-[#6B7078] focus:outline-none focus:border-white/45" />
+          <button type="button" onclick="toggleAdminPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#9CA0A8] hover:text-white"><span id="togglePassLabel">Показать</span></button>
         </div>
         <p id="adminAuthError" class="hidden text-xs text-red-400 text-center">Неверный пароль</p>
         <div class="grid grid-cols-2 gap-2">
@@ -698,12 +509,11 @@
       <div class="flex items-center justify-between border-b border-white/[0.1] pb-3">
         <div>
           <h2 class="text-lg font-extrabold text-white">Админ-панель Fort Shop</h2>
-          <p class="text-[11px] text-[#9CA0A8]">Товары, цены (розница/опт), заказы и данные</p>
+          <p class="text-[11px] text-[#9CA0A8]">Облачная синхронизация через Supabase</p>
         </div>
         <button type="button" onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white">Закрыть</button>
       </div>
 
-      <!-- Admin Tabs -->
       <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#111215] border border-white/[0.1]">
         <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn py-2 rounded-xl text-[11px] font-bold bg-white text-black">Товары</button>
         <button type="button" data-admin-tab="add" onclick="switchAdminTab('add')" class="admin-tab-btn py-2 rounded-xl text-[11px] font-bold text-[#9CA0A8]">+ Товар</button>
@@ -711,10 +521,8 @@
         <button type="button" data-admin-tab="data" onclick="switchAdminTab('data')" class="admin-tab-btn py-2 rounded-xl text-[11px] font-bold text-[#9CA0A8]">Данные</button>
       </div>
 
-      <!-- Admin Tab: Products -->
       <div id="adminTab-products" class="space-y-2.5"></div>
 
-      <!-- Admin Tab: Add / Edit Product -->
       <form id="adminTab-add" onsubmit="saveProductFromAdmin(event)" class="hidden rounded-3xl card-surface p-4 space-y-3">
         <input id="adminEditId" type="hidden" />
         <h3 id="adminFormTitle" class="text-sm font-extrabold text-white">Добавить товар</h3>
@@ -733,8 +541,9 @@
         <textarea id="adminDesc" rows="2" placeholder="Описание товара" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3 py-2.5 text-sm text-white"></textarea>
 
         <div class="space-y-2">
-          <label class="block text-xs font-semibold text-[#9CA0A8]">Фото товара (файл или URL)</label>
+          <label class="block text-xs font-semibold text-[#9CA0A8]">Фото товара (файл в Supabase Storage или URL)</label>
           <input id="adminPhotoFile" type="file" accept="image/*" onchange="handleAdminFileUpload(event)" class="w-full text-xs text-[#B8BCC4]" />
+          <p id="adminUploadStatus" class="text-[11px] text-[#9CA0A8]"></p>
           <input id="adminImageUrl" type="text" placeholder="https://... (опционально)" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3 py-2 text-xs text-white" />
         </div>
 
@@ -745,14 +554,12 @@
 
         <div class="flex gap-2">
           <button type="button" onclick="resetAdminForm()" class="px-4 py-3 rounded-2xl bg-white/10 text-xs font-bold text-white">Очистить</button>
-          <button type="submit" class="flex-1 py-3 rounded-2xl metallic-btn text-xs font-extrabold">Сохранить товар</button>
+          <button id="adminSaveBtn" type="submit" class="flex-1 py-3 rounded-2xl metallic-btn text-xs font-extrabold">Сохранить товар</button>
         </div>
       </form>
 
-      <!-- Admin Tab: Orders -->
       <div id="adminTab-orders" class="hidden space-y-2.5"></div>
 
-      <!-- Admin Tab: Settings & JSON Data -->
       <div id="adminTab-data" class="hidden space-y-3">
         <div class="rounded-3xl card-surface p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white">Настройки магазина</h3>
@@ -764,9 +571,7 @@
             <label class="block text-[11px] text-[#9CA0A8] mb-1">Минимальная сумма опта (₽)</label>
             <input id="adminWholesaleMin" type="number" min="100" step="100" class="w-full bg-[#090A0D] border border-white/[0.14] rounded-xl px-3 py-2.5 text-sm text-white" />
           </div>
-          <button type="button" onclick="saveAdminSettings()" class="w-full py-3 rounded-2xl metallic-btn text-xs font-extrabold">
-            Сохранить настройки
-          </button>
+          <button type="button" onclick="saveAdminSettings()" class="w-full py-3 rounded-2xl metallic-btn text-xs font-extrabold">Сохранить настройки</button>
         </div>
 
         <div class="rounded-3xl card-surface p-4 space-y-2.5">
@@ -778,9 +583,7 @@
               <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
             </label>
           </div>
-          <button type="button" onclick="resetDemoCatalog()" class="w-full py-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-xs font-bold text-red-300">
-            Сбросить к демо-каталогу
-          </button>
+          <button type="button" onclick="resetDemoCatalog()" class="w-full py-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-xs font-bold text-red-300">Сбросить к демо-каталогу</button>
         </div>
       </div>
     </div>
@@ -789,7 +592,14 @@
   <!-- Toast -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[120] hidden px-4 py-2 rounded-2xl bg-white text-black text-xs font-extrabold shadow-xl"></div>
 
-  <script>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://zqxoooplbglikvzqyurc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_T_6UNLx5JCRkfa7QohMcpw_vISPj_0z';
+    const STORAGE_BUCKET = 'product-images';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
     const ADMIN_PASSWORD = 'qzwxas1324';
     const STORAGE_KEYS = {
       products: 'fort_shop_v3_products',
@@ -809,74 +619,20 @@
     ];
 
     const HERO_SLIDES = [
-      {
-        badge: 'FORT SHOP · TELEGRAM MINI APP',
-        title: 'Fort shop',
-        subtitle: 'Качество. Выбор. Скорость.',
-        cta: 'Перейти к каталогу'
-      },
-      {
-        badge: 'ОПТОВЫЕ ПАРТИИ ОТ 5 000 ₽',
-        title: 'Опт и розница',
-        subtitle: 'Две независимые корзины с разными ценами.',
-        cta: 'Открыть корзины'
-      }
+      { badge: 'FORT SHOP · TELEGRAM MINI APP', title: 'Fort shop', subtitle: 'Качество. Выбор. Скорость.', cta: 'Перейти к каталогу' },
+      { badge: 'ОПТОВЫЕ ПАРТИИ ОТ 5 000 ₽', title: 'Опт и розница', subtitle: 'Две независимые корзины с разными ценами.', cta: 'Открыть корзины' }
     ];
 
     const DEFAULT_PRODUCTS = [
-      {
-        id: 'p-xros4',
-        title: 'Под-система XROS 4',
-        category: 'pods',
-        price: 2490,
-        wholesalePrice: 1850,
-        tagline: 'Стиль. Качество. Надёжность.',
-        description: 'Компактный металлический корпус, быстрая зарядка Type-C и чистая вкусопередача.',
-        image: 'https://placehold.co/600x600/111318/E5E7EB?text=XROS+4',
-        inStock: true,
-        popular: 100
-      },
-      {
-        id: 'p-elfbar',
-        title: 'Одноразка Elf Bar',
-        category: 'disposables',
-        price: 1490,
-        wholesalePrice: 1050,
-        tagline: 'Яркий вкус. Долго хватает.',
-        description: 'Насыщенный ягодный микс с холодком, стабильная затяжка до последнего заряда.',
-        image: 'https://placehold.co/600x600/111318/E5E7EB?text=ELF+BAR',
-        inStock: true,
-        popular: 95
-      },
-      {
-        id: 'p-husky',
-        title: 'Жидкость Husky Double Ice',
-        category: 'liquids',
-        price: 550,
-        wholesalePrice: 360,
-        tagline: '30 мл · Морозный баланс',
-        description: 'Солевой микс с выраженным охлаждающим эффектом для pod-систем.',
-        image: 'https://placehold.co/600x600/111318/E5E7EB?text=HUSKY+30ML',
-        inStock: true,
-        popular: 90
-      },
-      {
-        id: 'p-arqa',
-        title: 'Снюс Arqa Cold 50mg',
-        category: 'snus',
-        price: 450,
-        wholesalePrice: 290,
-        tagline: 'Мятный удар · Шайба',
-        description: 'Аккуратные порции в компактной шайбе с ровным раскрытием.',
-        image: 'https://placehold.co/600x600/111318/E5E7EB?text=ARQA+COLD',
-        inStock: true,
-        popular: 85
-      }
+      { id: 'p-xros4', title: 'Под-система XROS 4', category: 'pods', price: 2490, wholesalePrice: 1850, tagline: 'Стиль. Качество. Надёжность.', description: 'Компактный металлический корпус, быстрая зарядка Type-C и чистая вкусопередача.', image: 'https://placehold.co/600x600/111318/E5E7EB?text=XROS+4', inStock: true, popular: 100 },
+      { id: 'p-elfbar', title: 'Одноразка Elf Bar', category: 'disposables', price: 1490, wholesalePrice: 1050, tagline: 'Яркий вкус. Долго хватает.', description: 'Насыщенный ягодный микс с холодком, стабильная затяжка до последнего заряда.', image: 'https://placehold.co/600x600/111318/E5E7EB?text=ELF+BAR', inStock: true, popular: 95 },
+      { id: 'p-husky', title: 'Жидкость Husky Double Ice', category: 'liquids', price: 550, wholesalePrice: 360, tagline: '30 мл · Морозный баланс', description: 'Солевой микс с выраженным охлаждающим эффектом для pod-систем.', image: 'https://placehold.co/600x600/111318/E5E7EB?text=HUSKY+30ML', inStock: true, popular: 90 },
+      { id: 'p-arqa', title: 'Снюс Arqa Cold 50mg', category: 'snus', price: 450, wholesalePrice: 290, tagline: 'Мятный удар · Шайба', description: 'Аккуратные порции в компактной шайбе с ровным раскрытием.', image: 'https://placehold.co/600x600/111318/E5E7EB?text=ARQA+COLD', inStock: true, popular: 85 }
     ];
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
-    let state = {
+    const state = {
       products: [],
       retailCart: {},
       wholesaleCart: {},
@@ -889,11 +645,76 @@
       activeCategory: 'all',
       profileSubtab: 'orders',
       heroIndex: 0,
+      adminDraftFile: null,
       adminDraftImage: ''
     };
 
     let toastTimer = null;
     let addedSheetTimer = null;
+
+    function mapRowToProduct(row) {
+      return {
+        id: row.id,
+        title: row.title,
+        category: row.category,
+        price: Number(row.price) || 0,
+        wholesalePrice: Number(row.wholesale_price ?? row.wholesalePrice) || 0,
+        tagline: row.tagline || '',
+        description: row.description || '',
+        image: row.image || '',
+        inStock: row.in_stock !== undefined ? Boolean(row.in_stock) : Boolean(row.inStock),
+        popular: Number(row.popular) || 50
+      };
+    }
+
+    function mapProductToRow(p) {
+      return {
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        price: Number(p.price) || 0,
+        wholesale_price: Number(p.wholesalePrice ?? p.wholesale_price) || 0,
+        tagline: p.tagline || '',
+        description: p.description || '',
+        image: p.image || '',
+        in_stock: Boolean(p.inStock ?? p.in_stock),
+        popular: Number(p.popular) || 50,
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function fetchCloudProducts() {
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .order('popular', { ascending: false });
+      if (error) throw error;
+      return (data || []).map(mapRowToProduct);
+    }
+
+    async function upsertCloudProducts(products) {
+      const rows = products.map(mapProductToRow);
+      const { error } = await supabase
+        .from('products')
+        .upsert(rows, { onConflict: 'id' });
+      if (error) throw error;
+    }
+
+    async function deleteCloudProduct(id) {
+      const { error } = await supabase.from('products').delete().eq('id', id);
+      if (error) throw error;
+    }
+
+    async function uploadProductPhotoToStorage(file) {
+      const rawExt = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const path = `items/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${rawExt}`;
+      const { error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(path, file, { cacheControl: '3600', upsert: false });
+      if (error) throw error;
+      const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
 
     function escapeHTML(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
@@ -925,9 +746,7 @@
 
     function haptic(type = 'light') {
       if (!state.prefs.haptic || !tg || !tg.HapticFeedback) return;
-      try {
-        tg.HapticFeedback.impactOccurred(type);
-      } catch (_) {}
+      try { tg.HapticFeedback.impactOccurred(type); } catch (_) {}
     }
 
     function showToast(msg) {
@@ -935,7 +754,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function loadJSON(key, fallback) {
@@ -948,12 +767,10 @@
     }
 
     function saveJSON(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
     }
 
-    function loadState() {
+    function loadLocalState() {
       const savedProducts = loadJSON(STORAGE_KEYS.products, null);
       state.products = Array.isArray(savedProducts) && savedProducts.length ? savedProducts : [...DEFAULT_PRODUCTS];
       state.retailCart = loadJSON(STORAGE_KEYS.retailCart, {});
@@ -1011,9 +828,7 @@
       const slide = HERO_SLIDES[state.heroIndex % HERO_SLIDES.length];
       document.getElementById('heroSlides').innerHTML = `
         <div class="relative z-10 flex items-center justify-between">
-          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/10 border border-white/15 text-[#E5E7EB]">
-            ${escapeHTML(slide.badge)}
-          </span>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/10 border border-white/15 text-[#E5E7EB]">${escapeHTML(slide.badge)}</span>
           <span class="text-2xl font-black italic tracking-tight text-white/30">F</span>
         </div>
         <div class="relative z-10 mt-4">
@@ -1022,13 +837,8 @@
             <span class="text-sm italic text-[#B8BCC4] border-t border-b border-white/25 px-2">— shop —</span>
           </div>
           <p class="text-xs text-[#D4D8DF] mt-2">${escapeHTML(slide.subtitle)}</p>
-          <button
-            type="button"
-            onclick="${state.heroIndex === 0 ? 'scrollToCatalog()' : "switchTab('cart')"}"
-            class="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-black/65 border border-white/25 text-xs font-bold text-white hover:bg-black/85 transition"
-          >
-            <span>${escapeHTML(slide.cta)}</span>
-            <span>›</span>
+          <button type="button" onclick="${state.heroIndex === 0 ? 'scrollToCatalog()' : "switchTab('cart')"}" class="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-black/65 border border-white/25 text-xs font-bold text-white hover:bg-black/85 transition">
+            <span>${escapeHTML(slide.cta)}</span><span>›</span>
           </button>
         </div>
       `;
@@ -1045,20 +855,12 @@
     }
 
     function renderCategories() {
-      const grid = document.getElementById('categoryGrid');
-      grid.innerHTML = CATEGORIES.map(cat => {
-        const active = state.activeCategory === cat.id;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.id}')"
-            class="category-tile ${active ? 'active' : ''} rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 transition"
-          >
-            ${renderCategoryIcon(cat.icon)}
-            <span class="text-[11px] font-bold text-white text-center leading-tight">${escapeHTML(cat.label)}</span>
-          </button>
-        `;
-      }).join('');
+      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map(cat => `
+        <button type="button" onclick="selectCategory('${cat.id}')" class="category-tile ${state.activeCategory === cat.id ? 'active' : ''} rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 transition">
+          ${renderCategoryIcon(cat.icon)}
+          <span class="text-[11px] font-bold text-white text-center leading-tight">${escapeHTML(cat.label)}</span>
+        </button>
+      `).join('');
     }
 
     function selectCategory(catId) {
@@ -1096,22 +898,13 @@
 
       grid.innerHTML = list.map(p => {
         const isFav = state.favorites.includes(p.id);
-        const rQty = state.retailCart[p.id] || 0;
-        const wQty = state.wholesaleCart[p.id] || 0;
-        const totalInCarts = rQty + wQty;
+        const totalInCarts = (state.retailCart[p.id] || 0) + (state.wholesaleCart[p.id] || 0);
         const wPrice = getUnitPrice(p, 'wholesale');
-
         return `
           <article class="rounded-3xl card-surface overflow-hidden flex flex-col">
             <div class="relative h-36 bg-[#090A0D] cursor-pointer" onclick="openProductModal('${p.id}')">
               <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.title)}" class="w-full h-full object-cover" onerror="handleImageFallback(this)" />
-              <button
-                type="button"
-                onclick="event.stopPropagation(); toggleFavorite('${p.id}');"
-                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/65 border border-white/15 flex items-center justify-center text-sm ${isFav ? 'text-red-400' : 'text-white'}"
-              >
-                ${isFav ? '♥' : '♡'}
-              </button>
+              <button type="button" onclick="event.stopPropagation(); toggleFavorite('${p.id}');" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/65 border border-white/15 flex items-center justify-center text-sm ${isFav ? 'text-red-400' : 'text-white'}">${isFav ? '♥' : '♡'}</button>
             </div>
             <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
               <div class="cursor-pointer" onclick="openProductModal('${p.id}')">
@@ -1124,9 +917,7 @@
               </div>
               ${!p.inStock
                 ? `<button type="button" disabled class="w-full py-2 rounded-xl bg-white/[0.05] text-[#6B7078] text-xs font-semibold">Нет в наличии</button>`
-                : `<button type="button" onclick="openChooseCartModal('${p.id}')" class="w-full py-2 rounded-xl bg-[#1A1D24] border border-white/[0.15] hover:border-white/35 text-xs font-bold text-white transition">
-                    ${totalInCarts > 0 ? `В корзинах (${totalInCarts})` : 'В корзину'}
-                  </button>`
+                : `<button type="button" onclick="openChooseCartModal('${p.id}')" class="w-full py-2 rounded-xl bg-[#1A1D24] border border-white/[0.15] hover:border-white/35 text-xs font-bold text-white transition">${totalInCarts > 0 ? `В корзинах (${totalInCarts})` : 'В корзину'}</button>`
               }
             </div>
           </article>
@@ -1159,16 +950,13 @@
       addBtn.disabled = !p.inStock;
       addBtn.textContent = p.inStock ? 'В корзину' : 'Нет в наличии';
       addBtn.onclick = () => { closeProductModal(); openChooseCartModal(p.id); };
-
       const m = document.getElementById('productModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
     function closeProductModal() {
       const m = document.getElementById('productModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
     function openChooseCartModal(productId) {
@@ -1178,20 +966,16 @@
       document.getElementById('chooseRetailPrice').textContent = formatPrice(p.price);
       document.getElementById('chooseWholesalePrice').textContent = formatPrice(getUnitPrice(p, 'wholesale'));
       document.getElementById('chooseWholesaleHint').textContent = `От ${formatPrice(state.settings.wholesaleMin)}`;
-
       document.getElementById('chooseRetailBtn').onclick = () => { closeChooseCartModal(); addToCartMode(productId, 'retail'); };
       document.getElementById('chooseWholesaleBtn').onclick = () => { closeChooseCartModal(); addToCartMode(productId, 'wholesale'); };
-
       const m = document.getElementById('chooseCartModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
       haptic('light');
     }
 
     function closeChooseCartModal() {
       const m = document.getElementById('chooseCartModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
     function addToCartMode(productId, mode) {
@@ -1204,33 +988,24 @@
       renderCatalog();
       if (state.activeTab === 'cart') renderCart();
       haptic('medium');
-
-      const label = mode === 'wholesale' ? 'оптовую корзину' : 'обычную корзину';
-      document.getElementById('addedSheetTitle').textContent = `${p.title} → ${label}`;
-      document.getElementById('addedSheetSubtitle').textContent = 'Напишите менеджеру или откройте корзины';
-      document.getElementById('addedSheetManagerBtn').onclick = () => {
-        hideAddedSheet();
-        contactManagerForMode(mode);
-      };
+      document.getElementById('addedSheetTitle').textContent = `${p.title} → ${mode === 'wholesale' ? 'оптовую корзину' : 'обычную корзину'}`;
+      document.getElementById('addedSheetManagerBtn').onclick = () => { hideAddedSheet(); contactManagerForMode(mode); };
       const sheet = document.getElementById('addedToCartSheet');
       sheet.classList.remove('hidden');
       clearTimeout(addedSheetTimer);
       addedSheetTimer = setTimeout(hideAddedSheet, 7000);
     }
 
-    function hideAddedSheet() {
-      document.getElementById('addedToCartSheet').classList.add('hidden');
-    }
+    function hideAddedSheet() { document.getElementById('addedToCartSheet').classList.add('hidden'); }
 
     function updateCartBadges() {
       const rCount = Object.values(state.retailCart).reduce((s, n) => s + Number(n || 0), 0);
       const wCount = Object.values(state.wholesaleCart).reduce((s, n) => s + Number(n || 0), 0);
-      const total = rCount + wCount;
       document.getElementById('jumpRetailCount').textContent = rCount;
       document.getElementById('jumpWholesaleCount').textContent = wCount;
       const badge = document.getElementById('navCartBadge');
-      badge.textContent = total;
-      badge.classList.toggle('hidden', total <= 0);
+      badge.textContent = rCount + wCount;
+      badge.classList.toggle('hidden', rCount + wCount <= 0);
     }
 
     function buildCartEntries(mode) {
@@ -1245,28 +1020,16 @@
       if (nextQty <= 0) delete src[id];
       else src[id] = nextQty;
       saveJSON(mode === 'wholesale' ? STORAGE_KEYS.wholesaleCart : STORAGE_KEYS.retailCart, src);
-      updateCartBadges();
-      renderCatalog();
-      renderCart();
-      haptic('light');
+      updateCartBadges(); renderCatalog(); renderCart(); haptic('light');
     }
 
     function clearCartByMode(mode) {
-      if (mode === 'wholesale') {
-        state.wholesaleCart = {};
-        saveJSON(STORAGE_KEYS.wholesaleCart, {});
-      } else {
-        state.retailCart = {};
-        saveJSON(STORAGE_KEYS.retailCart, {});
-      }
-      updateCartBadges();
-      renderCatalog();
-      renderCart();
+      if (mode === 'wholesale') { state.wholesaleCart = {}; saveJSON(STORAGE_KEYS.wholesaleCart, {}); }
+      else { state.retailCart = {}; saveJSON(STORAGE_KEYS.retailCart, {}); }
+      updateCartBadges(); renderCatalog(); renderCart();
     }
 
-    function scrollToCartBlock(id) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    function scrollToCartBlock(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
     function setModeDelivery(mode, delivery) {
       state.deliveryModes[mode] = delivery;
@@ -1289,28 +1052,19 @@
       const minW = Number(state.settings.wholesaleMin) || 5000;
       document.getElementById('wholesaleMinLabel').textContent = formatPrice(minW);
 
-      // Cart 1: Retail
       const rEntries = buildCartEntries('retail');
       const rList = document.getElementById('retailCartItemsList');
       const rEmpty = document.getElementById('retailCartEmptyState');
       const rForm = document.getElementById('retailCheckoutForm');
       const rClear = document.getElementById('clearRetailCartBtn');
       if (!rEntries.length) {
-        rList.innerHTML = '';
-        rEmpty.classList.remove('hidden');
-        rForm.classList.add('hidden');
-        rClear.classList.add('hidden');
+        rList.innerHTML = ''; rEmpty.classList.remove('hidden'); rForm.classList.add('hidden'); rClear.classList.add('hidden');
       } else {
-        rEmpty.classList.add('hidden');
-        rForm.classList.remove('hidden');
-        rClear.classList.remove('hidden');
+        rEmpty.classList.add('hidden'); rForm.classList.remove('hidden'); rClear.classList.remove('hidden');
         rList.innerHTML = rEntries.map(({ product, qty }) => `
           <div class="rounded-2xl bg-[#090A0D] border border-white/[0.1] p-2.5 flex items-center gap-2.5">
             <img src="${escapeHTML(product.image)}" alt="" class="w-11 h-11 rounded-xl object-cover bg-[#141519]" onerror="handleImageFallback(this)" />
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-bold text-white truncate">${escapeHTML(product.title)}</p>
-              <p class="text-[11px] text-[#9CA0A8]">${formatPrice(product.price)} за шт.</p>
-            </div>
+            <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white truncate">${escapeHTML(product.title)}</p><p class="text-[11px] text-[#9CA0A8]">${formatPrice(product.price)} за шт.</p></div>
             <div class="flex items-center gap-1">
               <button type="button" onclick="updateCartModeQty('retail','${product.id}',${qty - 1})" class="w-7 h-7 rounded-lg bg-[#1C1F26] text-white font-bold">−</button>
               <span class="w-6 text-center text-xs font-extrabold">${qty}</span>
@@ -1318,7 +1072,6 @@
             </div>
           </div>
         `).join('');
-
         const rSub = rEntries.reduce((s, { product, qty }) => s + Number(product.price) * qty, 0);
         const promo = (document.getElementById('retailComment').value || '').toUpperCase().includes('FORT10');
         const disc = promo ? Math.round(rSub * 0.1) : 0;
@@ -1328,7 +1081,6 @@
         document.getElementById('retailTotalText').textContent = formatPrice(Math.max(0, rSub - disc));
       }
 
-      // Cart 2: Wholesale
       const wEntries = buildCartEntries('wholesale');
       const wSub = wEntries.reduce((s, { product, qty }) => s + getUnitPrice(product, 'wholesale') * qty, 0);
       const pct = Math.min(100, Math.round((wSub / minW) * 100));
@@ -1336,36 +1088,23 @@
       document.getElementById('wholesaleProgressText').textContent = `${formatPrice(wSub)} / ${formatPrice(minW)}`;
       const remain = Math.max(0, minW - wSub);
       const hint = document.getElementById('wholesaleProgressHint');
-      if (remain > 0) {
-        hint.textContent = `Добавьте товаров ещё на ${formatPrice(remain)}`;
-        hint.className = 'text-[11px] text-[#9CA0A8]';
-      } else {
-        hint.textContent = `Минимум ${formatPrice(minW)} выполнен — опт доступен`;
-        hint.className = 'text-[11px] text-emerald-400 font-semibold';
-      }
+      hint.textContent = remain > 0 ? `Добавьте товаров ещё на ${formatPrice(remain)}` : `Минимум ${formatPrice(minW)} выполнен — опт доступен`;
+      hint.className = remain > 0 ? 'text-[11px] text-[#9CA0A8]' : 'text-[11px] text-emerald-400 font-semibold';
 
       const wList = document.getElementById('wholesaleCartItemsList');
       const wEmpty = document.getElementById('wholesaleCartEmptyState');
       const wForm = document.getElementById('wholesaleCheckoutForm');
       const wClear = document.getElementById('clearWholesaleCartBtn');
       if (!wEntries.length) {
-        wList.innerHTML = '';
-        wEmpty.classList.remove('hidden');
-        wForm.classList.add('hidden');
-        wClear.classList.add('hidden');
+        wList.innerHTML = ''; wEmpty.classList.remove('hidden'); wForm.classList.add('hidden'); wClear.classList.add('hidden');
       } else {
-        wEmpty.classList.add('hidden');
-        wForm.classList.remove('hidden');
-        wClear.classList.remove('hidden');
+        wEmpty.classList.add('hidden'); wForm.classList.remove('hidden'); wClear.classList.remove('hidden');
         wList.innerHTML = wEntries.map(({ product, qty }) => {
           const wPrice = getUnitPrice(product, 'wholesale');
           return `
             <div class="rounded-2xl bg-[#090A0D] border border-white/[0.1] p-2.5 flex items-center gap-2.5">
               <img src="${escapeHTML(product.image)}" alt="" class="w-11 h-11 rounded-xl object-cover bg-[#141519]" onerror="handleImageFallback(this)" />
-              <div class="flex-1 min-w-0">
-                <p class="text-xs font-bold text-white truncate">${escapeHTML(product.title)}</p>
-                <p class="text-[11px] text-[#9CA0A8]">${formatPrice(wPrice)} опт · <span class="line-through">${formatPrice(product.price)}</span></p>
-              </div>
+              <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white truncate">${escapeHTML(product.title)}</p><p class="text-[11px] text-[#9CA0A8]">${formatPrice(wPrice)} опт · <span class="line-through">${formatPrice(product.price)}</span></p></div>
               <div class="flex items-center gap-1">
                 <button type="button" onclick="updateCartModeQty('wholesale','${product.id}',${qty - 1})" class="w-7 h-7 rounded-lg bg-[#1C1F26] text-white font-bold">−</button>
                 <span class="w-6 text-center text-xs font-extrabold">${qty}</span>
@@ -1374,7 +1113,6 @@
             </div>
           `;
         }).join('');
-
         document.getElementById('wholesaleTotalText').textContent = formatPrice(wSub);
         const btn = document.getElementById('wholesaleSubmitBtn');
         btn.disabled = wSub < minW;
@@ -1385,7 +1123,7 @@
     function buildOrderText(mode, entries, meta = {}) {
       const label = mode === 'wholesale' ? 'ОПТ' : 'РОЗНИЦА';
       const subtotal = entries.reduce((s, { product, qty }) => s + getUnitPrice(product, mode) * qty, 0);
-      const lines = [
+      return [
         `Fort Shop — Заказ (${label})`,
         ...(meta.id ? [`Номер: ${meta.id}`] : []),
         ...entries.map(({ product, qty }) => `• ${product.title} × ${qty} — ${formatPrice(getUnitPrice(product, mode) * qty)}`),
@@ -1393,16 +1131,12 @@
         ...(meta.delivery ? [`Способ: ${meta.delivery === 'courier' ? `Доставка (${meta.address || ''})` : 'Самовывоз'}`] : []),
         ...(meta.name ? [`Клиент: ${meta.name} (${meta.contact || ''})`] : []),
         ...(meta.comment ? [`Комментарий: ${meta.comment}`] : [])
-      ];
-      return lines.join('\n');
+      ].join('\n');
     }
 
     function contactManagerForMode(mode) {
       const entries = buildCartEntries(mode);
-      if (!entries.length) {
-        showToast(mode === 'wholesale' ? 'Оптовая корзина пуста' : 'Обычная корзина пуста');
-        return;
-      }
+      if (!entries.length) { showToast(mode === 'wholesale' ? 'Оптовая корзина пуста' : 'Обычная корзина пуста'); return; }
       openManagerModal(buildOrderText(mode, entries));
     }
 
@@ -1412,25 +1146,15 @@
       document.getElementById('managerOrderText').value = text;
       document.getElementById('managerTelegramLink').href = `https://t.me/${encodeURIComponent(handle)}?text=${encodeURIComponent(text)}`;
       const m = document.getElementById('managerModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    function closeManagerModal() {
-      const m = document.getElementById('managerModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
+    function closeManagerModal() { const m = document.getElementById('managerModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function copyManagerText() {
       const ta = document.getElementById('managerOrderText');
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Текст заказа скопирован');
-      } catch (_) {
-        showToast('Выделите текст вручную');
-      }
+      try { document.execCommand('copy'); showToast('Текст заказа скопирован'); } catch (_) { showToast('Выделите текст вручную'); }
     }
 
     function submitOrderForMode(e, mode) {
@@ -1440,10 +1164,7 @@
       const isWholesale = mode === 'wholesale';
       const minW = Number(state.settings.wholesaleMin) || 5000;
       const subtotal = entries.reduce((s, { product, qty }) => s + getUnitPrice(product, mode) * qty, 0);
-      if (isWholesale && subtotal < minW) {
-        showToast(`До опта не хватает ${formatPrice(minW - subtotal)}`);
-        return;
-      }
+      if (isWholesale && subtotal < minW) { showToast(`До опта не хватает ${formatPrice(minW - subtotal)}`); return; }
 
       const name = document.getElementById(`${mode}Name`).value.trim();
       const contact = document.getElementById(`${mode}Contact`).value.trim();
@@ -1451,47 +1172,26 @@
       const comment = document.getElementById(`${mode}Comment`).value.trim();
       const delivery = state.deliveryModes[mode];
       const promo = !isWholesale && comment.toUpperCase().includes('FORT10');
-      const discount = promo ? Math.round(subtotal * 0.1) : 0;
-      const total = Math.max(0, subtotal - discount);
+      const total = Math.max(0, subtotal - (promo ? Math.round(subtotal * 0.1) : 0));
 
       const order = {
         id: `FS-${Date.now().toString().slice(-6)}`,
         createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-        mode,
-        name,
-        contact,
-        delivery,
-        address: delivery === 'courier' ? (address || 'Доставка') : 'Самовывоз',
-        comment,
-        total,
-        items: entries.map(({ product, qty }) => ({
-          id: product.id,
-          title: product.title,
-          price: getUnitPrice(product, mode),
-          qty
-        }))
+        mode, name, contact, delivery, address: delivery === 'courier' ? (address || 'Доставка') : 'Самовывоз', comment, total,
+        items: entries.map(({ product, qty }) => ({ id: product.id, title: product.title, price: getUnitPrice(product, mode), qty }))
       };
 
       state.orders.unshift(order);
       saveJSON(STORAGE_KEYS.orders, state.orders);
-
       if (tg && tg.initData && typeof tg.sendData === 'function') {
         try { tg.sendData(JSON.stringify({ type: 'fort_shop_order', order })); } catch (_) {}
       }
-
-      if (isWholesale) {
-        state.wholesaleCart = {};
-        saveJSON(STORAGE_KEYS.wholesaleCart, {});
-      } else {
-        state.retailCart = {};
-        saveJSON(STORAGE_KEYS.retailCart, {});
-      }
+      if (isWholesale) { state.wholesaleCart = {}; saveJSON(STORAGE_KEYS.wholesaleCart, {}); }
+      else { state.retailCart = {}; saveJSON(STORAGE_KEYS.retailCart, {}); }
 
       document.getElementById(`${mode}CheckoutForm`).reset();
       setModeDelivery(mode, 'pickup');
-      renderCatalog();
-      renderCart();
-      renderProfile();
+      renderCatalog(); renderCart(); renderProfile();
       openManagerModal(buildOrderText(mode, entries, order));
       showToast(`Заказ ${order.id} создан`);
     }
@@ -1507,37 +1207,16 @@
     function renderProfile() {
       document.getElementById('statOrdersCount').textContent = state.orders.length;
       document.getElementById('statFavoritesCount').textContent = state.favorites.length;
-      const spent = state.orders.reduce((s, o) => s + Number(o.total || 0), 0);
-      document.getElementById('statSpentTotal').textContent = formatPrice(spent);
-
+      document.getElementById('statSpentTotal').textContent = formatPrice(state.orders.reduce((s, o) => s + Number(o.total || 0), 0));
       const ordersEl = document.getElementById('profileOrdersList');
-      if (!state.orders.length) {
-        ordersEl.innerHTML = `<div class="rounded-2xl card-surface p-5 text-center text-xs text-[#9CA0A8]">Заказов пока нет</div>`;
-      } else {
-        ordersEl.innerHTML = state.orders.map(o => `
-          <div class="rounded-2xl card-surface p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-extrabold text-white">${escapeHTML(o.id)} · ${o.mode === 'wholesale' ? 'ОПТ' : 'РОЗНИЦА'}</span>
-              <span class="text-[#9CA0A8]">${escapeHTML(o.createdAt)}</span>
-            </div>
-            <p class="text-xs text-[#B8BCC4]">${o.items.map(i => `${escapeHTML(i.title)} ×${i.qty}`).join(', ')}</p>
-            <p class="text-xs font-extrabold text-white">Итого: ${formatPrice(o.total)}</p>
-          </div>
-        `).join('');
-      }
-
+      ordersEl.innerHTML = !state.orders.length
+        ? `<div class="rounded-2xl card-surface p-5 text-center text-xs text-[#9CA0A8]">Заказов пока нет</div>`
+        : state.orders.map(o => `<div class="rounded-2xl card-surface p-3.5 space-y-1.5"><div class="flex items-center justify-between text-xs"><span class="font-extrabold text-white">${escapeHTML(o.id)} · ${o.mode === 'wholesale' ? 'ОПТ' : 'РОЗНИЦА'}</span><span class="text-[#9CA0A8]">${escapeHTML(o.createdAt)}</span></div><p class="text-xs text-[#B8BCC4]">${o.items.map(i => `${escapeHTML(i.title)} ×${i.qty}`).join(', ')}</p><p class="text-xs font-extrabold text-white">Итого: ${formatPrice(o.total)}</p></div>`).join('');
       const favs = state.products.filter(p => state.favorites.includes(p.id));
       const favEl = document.getElementById('profileFavoritesList');
-      if (!favs.length) {
-        favEl.innerHTML = `<div class="col-span-2 rounded-2xl card-surface p-5 text-center text-xs text-[#9CA0A8]">В избранном пусто</div>`;
-      } else {
-        favEl.innerHTML = favs.map(p => `
-          <div class="rounded-2xl card-surface p-3 space-y-1.5 cursor-pointer" onclick="openProductModal('${p.id}')">
-            <p class="text-xs font-bold text-white truncate">${escapeHTML(p.title)}</p>
-            <p class="text-xs font-extrabold text-[#D4D8DF]">${formatPrice(p.price)}</p>
-          </div>
-        `).join('');
-      }
+      favEl.innerHTML = !favs.length
+        ? `<div class="col-span-2 rounded-2xl card-surface p-5 text-center text-xs text-[#9CA0A8]">В избранном пусто</div>`
+        : favs.map(p => `<div class="rounded-2xl card-surface p-3 space-y-1.5 cursor-pointer" onclick="openProductModal('${p.id}')"><p class="text-xs font-bold text-white truncate">${escapeHTML(p.title)}</p><p class="text-xs font-extrabold text-[#D4D8DF]">${formatPrice(p.price)}</p></div>`).join('');
     }
 
     function renderSettings() {
@@ -1552,22 +1231,16 @@
       showToast('Настройки сохранены');
     }
 
-    // Admin Auth & Panel
     function openAdminAuth() {
       document.getElementById('adminPasswordInput').value = '';
       document.getElementById('adminPasswordInput').type = 'password';
       document.getElementById('togglePassLabel').textContent = 'Показать';
       document.getElementById('adminAuthError').classList.add('hidden');
       const m = document.getElementById('adminAuthModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    function closeAdminAuth() {
-      const m = document.getElementById('adminAuthModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
+    function closeAdminAuth() { const m = document.getElementById('adminAuthModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function toggleAdminPasswordVisibility() {
       const input = document.getElementById('adminPasswordInput');
@@ -1578,28 +1251,18 @@
 
     function submitAdminAuth(e) {
       e.preventDefault();
-      const val = document.getElementById('adminPasswordInput').value.trim();
-      if (val === ADMIN_PASSWORD) {
-        closeAdminAuth();
-        openAdminPanel();
+      if (document.getElementById('adminPasswordInput').value.trim() === ADMIN_PASSWORD) {
+        closeAdminAuth(); openAdminPanel();
       } else {
         document.getElementById('adminAuthError').classList.remove('hidden');
       }
     }
 
-    function openAdminPanel() {
-      document.getElementById('adminPanelModal').classList.remove('hidden');
-      switchAdminTab('products');
-    }
-
-    function closeAdminPanel() {
-      document.getElementById('adminPanelModal').classList.add('hidden');
-    }
+    function openAdminPanel() { document.getElementById('adminPanelModal').classList.remove('hidden'); switchAdminTab('products'); }
+    function closeAdminPanel() { document.getElementById('adminPanelModal').classList.add('hidden'); }
 
     function switchAdminTab(tab) {
-      ['products', 'add', 'orders', 'data'].forEach(t => {
-        document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tab);
-      });
+      ['products', 'add', 'orders', 'data'].forEach(t => document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.admin-tab-btn').forEach(btn => {
         const active = btn.dataset.adminTab === tab;
         btn.className = `admin-tab-btn py-2 rounded-xl text-[11px] font-bold ${active ? 'bg-white text-black' : 'text-[#9CA0A8]'}`;
@@ -1613,8 +1276,7 @@
     }
 
     function renderAdminProducts() {
-      const el = document.getElementById('adminTab-products');
-      el.innerHTML = state.products.map(p => `
+      document.getElementById('adminTab-products').innerHTML = state.products.map(p => `
         <div class="rounded-2xl card-surface p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1640,16 +1302,20 @@
       `).join('');
     }
 
-    function inlinePriceUpdate(id, field, val) {
+    async function inlinePriceUpdate(id, field, val) {
       const num = Number(val);
       if (!Number.isFinite(num) || num <= 0) return;
       const p = state.products.find(x => x.id === id);
       if (!p) return;
       p[field] = num;
       saveJSON(STORAGE_KEYS.products, state.products);
-      renderCatalog();
-      renderCart();
-      showToast('Цена обновлена');
+      renderCatalog(); renderCart();
+      try {
+        await upsertCloudProducts([p]);
+        showToast('Цена обновлена в облаке');
+      } catch (err) {
+        showToast(`Ошибка облака: ${err.message || err}`);
+      }
     }
 
     function editAdminProduct(id) {
@@ -1665,6 +1331,8 @@
       document.getElementById('adminTagline').value = p.tagline || '';
       document.getElementById('adminDesc').value = p.description || '';
       document.getElementById('adminImageUrl').value = p.image.startsWith('data:') ? '' : p.image;
+      document.getElementById('adminUploadStatus').textContent = '';
+      state.adminDraftFile = null;
       state.adminDraftImage = p.image;
       document.getElementById('adminInStock').checked = Boolean(p.inStock);
     }
@@ -1673,88 +1341,88 @@
       document.getElementById('adminFormTitle').textContent = 'Добавить товар';
       document.getElementById('adminEditId').value = '';
       document.getElementById('adminTab-add').reset();
+      document.getElementById('adminUploadStatus').textContent = '';
+      state.adminDraftFile = null;
       state.adminDraftImage = '';
     }
 
     function handleAdminFileUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { state.adminDraftImage = String(reader.result || ''); };
-      reader.readAsDataURL(file);
+      state.adminDraftFile = file;
+      document.getElementById('adminUploadStatus').textContent = `Файл выбран: ${file.name} (загрузится в облако при сохранении)`;
     }
 
-    function saveProductFromAdmin(e) {
+    async function saveProductFromAdmin(e) {
       e.preventDefault();
-      const editId = document.getElementById('adminEditId').value;
-      const title = document.getElementById('adminTitle').value.trim();
-      const category = document.getElementById('adminCategory').value;
-      const price = Number(document.getElementById('adminPrice').value);
-      const wholesalePrice = Number(document.getElementById('adminWholesalePrice').value) || Math.round(price * 0.75);
-      const tagline = document.getElementById('adminTagline').value.trim();
-      const description = document.getElementById('adminDesc').value.trim();
-      const urlInput = document.getElementById('adminImageUrl').value.trim();
-      const inStock = document.getElementById('adminInStock').checked;
+      const saveBtn = document.getElementById('adminSaveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Сохранение...';
 
-      const image = state.adminDraftImage || urlInput || `https://placehold.co/600x600/111318/E5E7EB?text=${encodeURIComponent(title.slice(0, 12))}`;
+      try {
+        const editId = document.getElementById('adminEditId').value;
+        const title = document.getElementById('adminTitle').value.trim();
+        const category = document.getElementById('adminCategory').value;
+        const price = Number(document.getElementById('adminPrice').value);
+        const wholesalePrice = Number(document.getElementById('adminWholesalePrice').value) || Math.round(price * 0.75);
+        const tagline = document.getElementById('adminTagline').value.trim();
+        const description = document.getElementById('adminDesc').value.trim();
+        const urlInput = document.getElementById('adminImageUrl').value.trim();
+        const inStock = document.getElementById('adminInStock').checked;
 
-      if (editId) {
-        const idx = state.products.findIndex(x => x.id === editId);
-        if (idx !== -1) {
-          state.products[idx] = { ...state.products[idx], title, category, price, wholesalePrice, tagline, description, image, inStock };
+        let image = urlInput || state.adminDraftImage || `https://placehold.co/600x600/111318/E5E7EB?text=${encodeURIComponent(title.slice(0, 12))}`;
+        if (state.adminDraftFile) {
+          image = await uploadProductPhotoToStorage(state.adminDraftFile);
         }
-      } else {
-        state.products.unshift({
-          id: `p-${Date.now()}`,
-          title,
-          category,
-          price,
-          wholesalePrice,
-          tagline,
-          description,
-          image,
-          inStock,
-          popular: 50
-        });
-      }
 
-      saveJSON(STORAGE_KEYS.products, state.products);
-      resetAdminForm();
-      renderCatalog();
-      renderCart();
-      switchAdminTab('products');
-      showToast('Товар сохранён');
+        let savedProduct;
+        if (editId) {
+          const idx = state.products.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            savedProduct = { ...state.products[idx], title, category, price, wholesalePrice, tagline, description, image, inStock };
+            state.products[idx] = savedProduct;
+          }
+        }
+        if (!savedProduct) {
+          savedProduct = { id: `p-${Date.now()}`, title, category, price, wholesalePrice, tagline, description, image, inStock, popular: 50 };
+          state.products.unshift(savedProduct);
+        }
+
+        await upsertCloudProducts([savedProduct]);
+        saveJSON(STORAGE_KEYS.products, state.products);
+        resetAdminForm();
+        renderCatalog(); renderCart();
+        switchAdminTab('products');
+        showToast('Товар и фото сохранены для всех');
+      } catch (err) {
+        showToast(`Ошибка: ${err.message || err}`);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Сохранить товар';
+      }
     }
 
-    function deleteAdminProduct(id) {
-      state.products = state.products.filter(x => x.id !== id);
-      delete state.retailCart[id];
-      delete state.wholesaleCart[id];
-      saveJSON(STORAGE_KEYS.products, state.products);
-      saveJSON(STORAGE_KEYS.retailCart, state.retailCart);
-      saveJSON(STORAGE_KEYS.wholesaleCart, state.wholesaleCart);
-      renderAdminProducts();
-      renderCatalog();
-      renderCart();
-      showToast('Товар удалён');
+    async function deleteAdminProduct(id) {
+      try {
+        await deleteCloudProduct(id);
+        state.products = state.products.filter(x => x.id !== id);
+        delete state.retailCart[id];
+        delete state.wholesaleCart[id];
+        saveJSON(STORAGE_KEYS.products, state.products);
+        saveJSON(STORAGE_KEYS.retailCart, state.retailCart);
+        saveJSON(STORAGE_KEYS.wholesaleCart, state.wholesaleCart);
+        renderAdminProducts(); renderCatalog(); renderCart();
+        showToast('Товар удалён из облака');
+      } catch (err) {
+        showToast(`Ошибка удаления: ${err.message || err}`);
+      }
     }
 
     function renderAdminOrders() {
       const el = document.getElementById('adminTab-orders');
-      if (!state.orders.length) {
-        el.innerHTML = `<div class="rounded-2xl card-surface p-5 text-center text-xs text-[#9CA0A8]">Заказов пока нет</div>`;
-        return;
-      }
-      el.innerHTML = state.orders.map(o => `
-        <div class="rounded-2xl card-surface p-3 space-y-1 text-xs">
-          <div class="flex justify-between font-extrabold text-white">
-            <span>${escapeHTML(o.id)} · ${o.mode === 'wholesale' ? 'ОПТ' : 'РОЗНИЦА'}</span>
-            <span>${formatPrice(o.total)}</span>
-          </div>
-          <p class="text-[#B8BCC4]">${escapeHTML(o.name)} · ${escapeHTML(o.contact)} · ${escapeHTML(o.address)}</p>
-          <p class="text-[#9CA0A8]">${o.items.map(i => `${escapeHTML(i.title)} ×${i.qty}`).join(', ')}</p>
-        </div>
-      `).join('');
+      el.innerHTML = !state.orders.length
+        ? `<div class="rounded-2xl card-surface p-5 text-center text-xs text-[#9CA0A8]">Заказов пока нет</div>`
+        : state.orders.map(o => `<div class="rounded-2xl card-surface p-3 space-y-1 text-xs"><div class="flex justify-between font-extrabold text-white"><span>${escapeHTML(o.id)} · ${o.mode === 'wholesale' ? 'ОПТ' : 'РОЗНИЦА'}</span><span>${formatPrice(o.total)}</span></div><p class="text-[#B8BCC4]">${escapeHTML(o.name)} · ${escapeHTML(o.contact)} · ${escapeHTML(o.address)}</p><p class="text-[#9CA0A8]">${o.items.map(i => `${escapeHTML(i.title)} ×${i.qty}`).join(', ')}</p></div>`).join('');
     }
 
     function saveAdminSettings() {
@@ -1762,69 +1430,92 @@
       const minW = Math.max(100, Number(document.getElementById('adminWholesaleMin').value) || 5000);
       state.settings = { managerUsername: handle, wholesaleMin: minW };
       saveJSON(STORAGE_KEYS.settings, state.settings);
-      renderCart();
-      renderSettings();
+      renderCart(); renderSettings();
       showToast('Настройки сохранены');
     }
 
     function exportBackupJSON() {
-      const payload = {
-        products: state.products,
-        orders: state.orders,
-        settings: state.settings
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ products: state.products, orders: state.orders, settings: state.settings }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = 'fort-shop-backup.json';
-      a.click();
+      a.href = url; a.download = 'fort-shop-backup.json'; a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importBackupJSON(e) {
+    async function importBackupJSON(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const data = JSON.parse(String(reader.result || '{}'));
-          if (Array.isArray(data.products)) { state.products = data.products; saveJSON(STORAGE_KEYS.products, state.products); }
+          if (Array.isArray(data.products)) {
+            state.products = data.products;
+            saveJSON(STORAGE_KEYS.products, state.products);
+            await upsertCloudProducts(state.products);
+          }
           if (Array.isArray(data.orders)) { state.orders = data.orders; saveJSON(STORAGE_KEYS.orders, state.orders); }
           if (data.settings) { state.settings = { ...state.settings, ...data.settings }; saveJSON(STORAGE_KEYS.settings, state.settings); }
-          renderCatalog();
-          renderCart();
-          renderProfile();
-          renderSettings();
-          showToast('Данные импортированы');
-        } catch (_) {
-          showToast('Ошибка файла JSON');
+          renderCatalog(); renderCart(); renderProfile(); renderSettings();
+          showToast('Данные импортированы в облако');
+        } catch (err) {
+          showToast(`Ошибка импорта: ${err.message || err}`);
         }
       };
       reader.readAsText(file);
     }
 
-    function resetDemoCatalog() {
+    async function resetDemoCatalog() {
       state.products = [...DEFAULT_PRODUCTS];
       state.retailCart = {};
       state.wholesaleCart = {};
       saveJSON(STORAGE_KEYS.products, state.products);
       saveJSON(STORAGE_KEYS.retailCart, {});
       saveJSON(STORAGE_KEYS.wholesaleCart, {});
-      renderAdminProducts();
-      renderCatalog();
-      renderCart();
+      try { await upsertCloudProducts(state.products); } catch (_) {}
+      renderAdminProducts(); renderCatalog(); renderCart();
       showToast('Каталог сброшен к демо');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
+    Object.assign(window, {
+      openAdminAuth, closeAdminAuth, toggleAdminPasswordVisibility, submitAdminAuth,
+      openAdminPanel, closeAdminPanel, switchAdminTab, closeMiniApp,
+      selectCategory, scrollToCatalog, renderCatalog, switchTab,
+      openProductModal, closeProductModal, toggleFavorite,
+      openChooseCartModal, closeChooseCartModal, addToCartMode, hideAddedSheet,
+      updateCartModeQty, clearCartByMode, scrollToCartBlock, setModeDelivery,
+      contactManagerForMode, openManagerModal, closeManagerModal, copyManagerText,
+      submitOrderForMode, switchProfileSubtab, saveUserPrefs,
+      editAdminProduct, resetAdminForm, handleAdminFileUpload, saveProductFromAdmin,
+      deleteAdminProduct, inlinePriceUpdate, saveAdminSettings,
+      exportBackupJSON, importBackupJSON, resetDemoCatalog, handleImageFallback
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadLocalState();
       initTelegramSDK();
       renderHeroSlider();
       renderCategories();
       renderCatalog();
       updateCartBadges();
       renderSettings();
+
+      try {
+        const cloudProducts = await fetchCloudProducts();
+        if (cloudProducts.length) {
+          state.products = cloudProducts;
+          saveJSON(STORAGE_KEYS.products, state.products);
+        } else {
+          await upsertCloudProducts(DEFAULT_PRODUCTS);
+          state.products = [...DEFAULT_PRODUCTS];
+          saveJSON(STORAGE_KEYS.products, state.products);
+        }
+        renderCatalog();
+        if (state.activeTab === 'cart') renderCart();
+      } catch (err) {
+        console.warn('Supabase load fallback:', err);
+      }
+
       setInterval(() => {
         if (state.activeTab === 'home') {
           state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
