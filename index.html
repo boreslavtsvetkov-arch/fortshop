@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fort Shop — Telegram Mini App</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --panel: #151920;
+      --panel-2: #1c222b;
+      --line: #2c3542;
+      --text: #eef2f7;
+      --muted: #9aa5b4;
+      --accent: #cfd8e3;
+      --accent-strong: #ffffff;
+      --ok: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1d232d 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 14, 18, 0.88);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .tag { font-size: 12px; color: var(--muted); }
+    main { max-width: 780px; margin: 0 auto; padding: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      background: linear-gradient(160deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+    .title { font-size: 16px; font-weight: 600; }
+    .prices { display: flex; justify-content: space-between; font-size: 13px; color: var(--accent); }
+    .stock { font-size: 12px; color: var(--muted); }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button.primary { background: var(--accent-strong); color: #0c0e12; border-color: transparent; }
+    button.ghost { background: transparent; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cart-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .bar { height: 8px; background: #0c0e12; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, #64748b, #e2e8f0); transition: width 0.2s; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 8px; }
+    input {
+      width: 100%;
+      background: #0c0e12;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 14, 18, 0.95);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px;
+      gap: 8px;
+    }
+    .nav button.active { border-color: var(--accent-strong); background: var(--panel-2); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 30;
+    }
+    .modal {
+      width: 100%; max-width: 420px; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .hidden { display: none; }
+    .note { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">Fort Shop</div>
+      <div class="tag">Розница и опт от 5 000 ₽</div>
+    </div>
+    <div class="tag" id="managerLabel">@fort_manager</div>
+  </header>
+
+  <main>
+    <section id="tab-catalog">
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="tab-cart" class="hidden">
+      <div class="cart-box" id="retailCartBox"></div>
+      <div class="cart-box" id="wholesaleCartBox"></div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div class="cart-box" id="adminLoginBox">
+        <div class="title">Админ-панель</div>
+        <p class="note">Введите пароль для редактирования цен, остатков и контакта менеджера.</p>
+        <input id="adminPass" type="password" placeholder="Пароль" />
+        <div style="margin-top:10px;">
+          <button class="primary" onclick="loginAdmin()">Войти</button>
+        </div>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <div class="cart-box">
+          <div class="title">Контакт менеджера Telegram</div>
+          <div class="row" style="margin-top:8px;">
+            <input id="managerInput" placeholder="username без @" />
+            <button class="primary" onclick="saveManager()">Сохранить</button>
+          </div>
+        </div>
+        <div id="adminProducts"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="title" id="modalTitle">Добавить товар</div>
+      <div class="note" id="modalPrices"></div>
+      <div class="row">
+        <button class="primary" style="flex:1" onclick="confirmAdd('retail')">В розничную корзину</button>
+        <button style="flex:1" onclick="confirmAdd('wholesale')">В оптовую корзину</button>
+      </div>
+      <a id="modalManagerLink" target="_blank" rel="noopener" style="text-align:center;color:var(--ok);font-size:13px;">Написать менеджеру сразу</a>
+      <button class="ghost" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button id="nav-catalog" class="active" onclick="switchTab('catalog')">Каталог</button>
+    <button id="nav-cart" onclick="switchTab('cart')">Корзина (<span id="cartCount">0</span>)</button>
+    <button id="nav-admin" onclick="switchTab('admin')">Админка</button>
+  </nav>
+
+  <script>
+    const WHOLESALE_MIN = 5000;
+    const ADMIN_PASS = "qzwxas1324";
+    const STORAGE_KEY = "fort_shop_state_v1";
+
+    const defaultState = {
+      manager: "fort_manager",
+      products: [
+        { id: 1, category: "Под-системы", name: "Xros Pro Metallic", retail: 2690, wholesale: 1750, stock: 12 },
+        { id: 2, category: "Одноразки", name: "Fog Bar 15000", retail: 1290, wholesale: 780, stock: 34 },
+        { id: 3, category: "Снюс", name: "Nordic Ice Strong", retail: 590, wholesale: 340, stock: 50 },
+        { id: 4, category: "Жидкости", name: "Fort Salt Mint 30ml", retail: 650, wholesale: 390, stock: 28 }
+      ],
+      retailCart: {},
+      wholesaleCart: {}
+    };
+
+    let state = loadState();
+    let selectedProductId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      ["catalog", "cart", "admin"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+
+    function openAddModal(id) {
+      selectedProductId = id;
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrices").textContent = `Розница: ${p.retail} ₽ · Опт: ${p.wholesale} ₽`;
+      document.getElementById("modalManagerLink").href = buildTelegramUrl(`Здравствуйте! Интересует товар: ${p.name}`);
+      document.getElementById("addModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("addModal").style.display = "none";
+      selectedProductId = null;
+    }
+
+    function confirmAdd(type) {
+      if (!selectedProductId) return;
+      const cart = type === "retail" ? state.retailCart : state.wholesaleCart;
+      cart[selectedProductId] = (cart[selectedProductId] || 0) + 1;
+      saveState();
+      closeModal();
+    }
+
+    function changeQty(type, id, delta) {
+      const cart = type === "retail" ? state.retailCart : state.wholesaleCart;
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveState();
+    }
+
+    function buildTelegramUrl(text) {
+      const user = (state.manager || "fort_manager").replace(/^@/, "");
+      return `https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = state.products.map(p => `
+        <div class="card">
+          <div class="cat">${p.category}</div>
+          <div class="title">${p.name}</div>
+          <div class="prices">
+            <span>Розница: ${p.retail} ₽</span>
+            <span>Опт: ${p.wholesale} ₽</span>
+          </div>
+          <div class="stock">Остаток: ${p.stock} шт.</div>
+          <button class="primary" onclick="openAddModal(${p.id})">В корзину</button>
+        </div>
+      `).join("");
+    }
+
+    function renderSingleCart(targetId, type, title, minSum) {
+      const cart = type === "retail" ? state.retailCart : state.wholesaleCart;
+      const entries = Object.entries(cart);
+      let total = 0;
+      const rows = entries.map(([id, qty]) => {
+        const p = state.products.find(x => x.id === Number(id));
+        if (!p) return "";
+        const price = type === "retail" ? p.retail : p.wholesale;
+        const sum = price * qty;
+        total += sum;
+        return `
+          <div class="item-row">
+            <div>
+              <div><b>${p.name}</b></div>
+              <div class="note">${price} ₽ × ${qty} = ${sum} ₽</div>
+            </div>
+            <div class="row">
+              <button onclick="changeQty('${type}', ${p.id}, -1)">-</button>
+              <button onclick="changeQty('${type}', ${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      let progressHtml = "";
+      let canSend = entries.length > 0;
+      if (minSum > 0) {
+        const pct = Math.min(100, Math.round((total / minSum) * 100));
+        const left = Math.max(0, minSum - total);
+        canSend = entries.length > 0 && total >= minSum;
+        progressHtml = `
+          <div class="note">${left > 0 ? `До оптового порога осталось ${left} ₽` : "Порог опта 5 000 ₽ выполнен"}</div>
+          <div class="bar"><div style="width:${pct}%"></div></div>
+        `;
+      }
+
+      const orderText = `Заказ Fort Shop (${title}):
+` + entries.map(([id, qty]) => {
+        const p = state.products.find(x => x.id === Number(id));
+        const price = type === "retail" ? p.retail : p.wholesale;
+        return `- ${p.name} x${qty} (${price * qty} ₽)`;
+      }).join("
+") + `
+Итого: ${total} ₽`;
+
+      const actionBtn = canSend
+        ? `<a href="${buildTelegramUrl(orderText)}" target="_blank" rel="noopener"><button class="primary">Написать менеджеру</button></a>`
+        : `<button disabled style="opacity:0.5;cursor:not-allowed;">${entries.length ? "Нужно от 5 000 ₽" : "Корзина пуста"}</button>`;
+
+      document.getElementById(targetId).innerHTML = `
+        <div class="title">${title}</div>
+        ${rows || '<div class="note">Пока пусто</div>'}
+        ${progressHtml}
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:10px;">
+          <b>Итого: ${total} ₽</b>
+          ${actionBtn}
+        </div>
+      `;
+    }
+
+    function renderAdmin() {
+      document.getElementById("managerInput").value = state.manager;
+      document.getElementById("adminProducts").innerHTML = state.products.map(p => `
+        <div class="cart-box">
+          <div class="title">${p.name}</div>
+          <div class="row" style="margin-top:8px;">
+            <input type="number" value="${p.retail}" onchange="updateProduct(${p.id}, 'retail', this.value)" placeholder="Розница" />
+            <input type="number" value="${p.wholesale}" onchange="updateProduct(${p.id}, 'wholesale', this.value)" placeholder="Опт" />
+            <input type="number" value="${p.stock}" onchange="updateProduct(${p.id}, 'stock', this.value)" placeholder="Остаток" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loginAdmin() {
+      if (document.getElementById("adminPass").value === ADMIN_PASS) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderAdmin();
+      }
+    }
+
+    function saveManager() {
+      state.manager = document.getElementById("managerInput").value.trim().replace(/^@/, "") || "fort_manager";
+      saveState();
+    }
+
+    function updateProduct(id, field, val) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p[field] = Math.max(0, Number(val) || 0);
+      saveState();
+    }
+
+    function renderAll() {
+      document.getElementById("managerLabel").textContent = "@" + state.manager;
+      const rCount = Object.values(state.retailCart).reduce((a, b) => a + b, 0);
+      const wCount = Object.values(state.wholesaleCart).reduce((a, b) => a + b, 0);
+      document.getElementById("cartCount").textContent = rCount + wCount;
+      renderCatalog();
+      renderSingleCart("retailCartBox", "retail", "Розничная корзина", 0);
+      renderSingleCart("wholesaleCartBox", "wholesale", "Оптовая корзина", WHOLESALE_MIN);
+      if (!document.getElementById("adminPanel").classList.contains("hidden")) renderAdmin();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
